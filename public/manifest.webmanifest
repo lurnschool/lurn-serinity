@@ -1,25 +1,29 @@
 {
   "name": "City Coaching",
   "short_name": "City Coaching",
-  "description": "Programmes premium et suivi personnalisé pour votre salle de sport.",
+  "description": "Choisis ton programme, fais tes séances et suis ta progression à City Coaching Archiac.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b0b0d",
-  "theme_color": "#22c55e",
+  "theme_color": "#0b0b0d",
   "lang": "fr",
   "dir": "ltr",
-  "categories": ["fitness", "health", "lifestyle"],
+  "categories": [
+    "fitness",
+    "health",
+    "lifestyle"
+  ],
   "icons": [
     {
-      "src": "/logo-city-coaching.png",
+      "src": "/app-icons/city-coaching-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo-city-coaching.png",
+      "src": "/app-icons/city-coaching-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -31,13 +35,25 @@
       "short_name": "Séance",
       "description": "Démarre ta séance du jour",
       "url": "/adherent",
-      "icons": [{ "src": "/logo-city-coaching.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/app-icons/city-coaching-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Progression",
       "short_name": "Progression",
       "url": "/adherent/progression",
-      "icons": [{ "src": "/logo-city-coaching.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/app-icons/city-coaching-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

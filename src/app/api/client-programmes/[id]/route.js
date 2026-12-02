@@ -12,6 +12,7 @@ const VALID_STATUS = new Set(['ACTIF','PAUSE','TERMINE','ARCHIVE'])
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -37,7 +38,7 @@ export async function PATCH(req, { params }) {
   }
 
   const updated = await prisma.clientProgramme.update({
-    where: { id: params.id },
+    where: { id },
     data,
     include: {
       programme: { select: { id: true, nom: true, objectif: true, niveau: true } },
@@ -56,6 +57,7 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
-  await prisma.clientProgramme.delete({ where: { id: params.id } }).catch(() => null)
+  const { id } = await params
+  await prisma.clientProgramme.delete({ where: { id } }).catch(() => null)
   return NextResponse.json({ deleted: true })
 }

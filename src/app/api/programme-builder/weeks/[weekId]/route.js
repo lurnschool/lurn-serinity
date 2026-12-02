@@ -6,6 +6,7 @@ import { requireCoach } from '@/lib/api-auth'
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { weekId } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -14,7 +15,7 @@ export async function PATCH(req, { params }) {
   if (body.description !== undefined) data.description = String(body.description || '')
 
   const updated = await prisma.programmeWeek.update({
-    where: { id: params.weekId },
+    where: { id: weekId },
     data,
   }).catch(() => null)
   if (!updated) return NextResponse.json({ error: 'Semaine introuvable' }, { status: 404 })
@@ -25,8 +26,9 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { weekId } = await params
 
-  await prisma.programmeWeek.delete({ where: { id: params.weekId } }).catch(() => null)
+  await prisma.programmeWeek.delete({ where: { id: weekId } }).catch(() => null)
   return NextResponse.json({ deleted: true })
 }
 
@@ -34,9 +36,10 @@ export async function DELETE(_req, { params }) {
 export async function POST(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { weekId } = await params
 
   const last = await prisma.programmeSession.findFirst({
-    where: { programmeWeekId: params.weekId },
+    where: { programmeWeekId: weekId },
     orderBy: { sessionNumber: 'desc' },
     select: { sessionNumber: true },
   })
@@ -44,7 +47,7 @@ export async function POST(_req, { params }) {
 
   const session = await prisma.programmeSession.create({
     data: {
-      programmeWeekId: params.weekId,
+      programmeWeekId: weekId,
       sessionNumber,
       title: `Séance ${sessionNumber}`,
       estimatedDurationMinutes: 45,

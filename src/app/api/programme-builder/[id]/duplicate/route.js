@@ -15,9 +15,10 @@ import { requireCoach } from '@/lib/api-auth'
 export async function POST(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const source = await prisma.programme.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       weeks: {
         orderBy: { weekNumber: 'asc' },

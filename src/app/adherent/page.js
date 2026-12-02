@@ -152,46 +152,25 @@ export default function AdherentHomePage() {
           <p className="ui-section-label text-brand-300 mb-1">{greeting},</p>
           <h1 className="text-title text-surface-950">{firstName}</h1>
           <p className="text-sm text-surface-600 mt-1">
-            Choisis comment tu commences : un programme du catalogue ou une génération IA personnalisée.
+            Choisis un programme de la salle et commence ta prochaine séance à ton rythme.
           </p>
         </div>
 
-        {/* Hero CTA — bibliothèque + IA en duo */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Link href="/adherent/decouvrir" className="block group">
-            <Card variant="interactive" padding="none" className="overflow-hidden h-full">
-              <div className="relative h-32">
-                <MuscleHero objectif="prise_masse" muscleGroup="FULL_BODY" showOverlay={false} className="absolute inset-0" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                <div className="relative h-full p-4 flex flex-col justify-end text-white">
-                  <p className="text-[10px] uppercase tracking-wider font-semibold opacity-90">Bibliothèque</p>
-                  <p className="text-base font-bold leading-tight">{catalog.length || ''} programme{catalog.length > 1 ? 's' : ''} pré-construits</p>
-                </div>
+        <Link href="/adherent/decouvrir" className="block group">
+          <Card variant="interactive" padding="none" className="overflow-hidden">
+            <div className="relative h-36 sm:h-44">
+              <MuscleHero objectif="prise_masse" muscleGroup="FULL_BODY" showOverlay={false} className="absolute inset-0" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="relative h-full p-4 sm:p-6 flex flex-col justify-end text-white">
+                <p className="text-xl font-bold leading-tight">Choisir un programme</p>
               </div>
-              <div className="p-4 flex items-center justify-between">
-                <p className="text-xs text-surface-600">Choisis et démarre en un tap.</p>
-                <IconChevron className="w-4 h-4 text-brand-300" />
-              </div>
-            </Card>
-          </Link>
-
-          <Link href="/adherent/programme-ia" className="block group">
-            <Card variant="interactive" padding="none" className="overflow-hidden h-full bg-gradient-to-br from-brand-500/15 to-brand-700/5 border-brand-500/30">
-              <div className="relative h-32">
-                <MuscleHero objectif="force" muscleGroup="JAMBES" showOverlay={false} className="absolute inset-0" />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/40 to-transparent" />
-                <div className="relative h-full p-4 flex flex-col justify-end text-white">
-                  <p className="text-[10px] uppercase tracking-wider font-semibold opacity-90">Sur mesure</p>
-                  <p className="text-base font-bold leading-tight">Génération IA personnalisée</p>
-                </div>
-              </div>
-              <div className="p-4 flex items-center justify-between">
-                <p className="text-xs text-surface-600">5 questions, programme calibré.</p>
-                <IconChevron className="w-4 h-4 text-brand-300" />
-              </div>
-            </Card>
-          </Link>
-        </div>
+            </div>
+            <div className="p-4 flex items-center justify-between gap-3">
+              <p className="text-sm text-surface-700">Explore les programmes par objectif et par niveau.</p>
+              <IconChevron className="w-4 h-4 shrink-0 text-brand-300" />
+            </div>
+          </Card>
+        </Link>
 
         {/* Catalogue vedette */}
         {featured.length > 0 && (

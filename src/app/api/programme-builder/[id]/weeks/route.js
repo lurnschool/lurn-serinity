@@ -10,9 +10,10 @@ import { requireCoach } from '@/lib/api-auth'
 export async function POST(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const last = await prisma.programmeWeek.findFirst({
-    where: { programmeId: params.id },
+    where: { programmeId: id },
     orderBy: { weekNumber: 'desc' },
     select: { weekNumber: true },
   })
@@ -20,7 +21,7 @@ export async function POST(_req, { params }) {
 
   const week = await prisma.programmeWeek.create({
     data: {
-      programmeId: params.id,
+      programmeId: id,
       weekNumber,
       title: `Semaine ${weekNumber}`,
       sessions: {

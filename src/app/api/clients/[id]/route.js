@@ -6,9 +6,10 @@ import { requireCoach } from '@/lib/api-auth'
 export async function DELETE(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
-    const client = await prisma.client.findUnique({ where: { id: params.id } })
+    const client = await prisma.client.findUnique({ where: { id } })
     if (!client) return NextResponse.json({ error: 'Client introuvable' }, { status: 404 })
 
     // Delete adherent user account if exists
@@ -17,7 +18,7 @@ export async function DELETE(req, { params }) {
     }
 
     // Delete client (cascades to programmes, progressions, mesures, notes)
-    await prisma.client.delete({ where: { id: params.id } })
+    await prisma.client.delete({ where: { id } })
 
     return NextResponse.json({ ok: true })
   } catch (e) {

@@ -10,9 +10,10 @@ import { requireAdherent } from '@/lib/api-auth'
 export async function GET(_req, { params }) {
   const auth = await requireAdherent()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const programme = await prisma.programme.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       weeks: {
         orderBy: { weekNumber: 'asc' },

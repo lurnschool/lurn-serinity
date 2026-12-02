@@ -10,9 +10,10 @@ import { validateExercisePayload } from '@/lib/exercise-library'
 export async function GET(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const item = await prisma.exerciseLibrary.findUnique({
-    where: { id: params.id },
+    where: { id },
   })
   if (!item) return NextResponse.json({ error: 'Exercice introuvable' }, { status: 404 })
   return NextResponse.json(item)
@@ -26,6 +27,7 @@ export async function GET(_req, { params }) {
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -40,7 +42,7 @@ export async function PATCH(req, { params }) {
   }
 
   const updated = await prisma.exerciseLibrary.update({
-    where: { id: params.id },
+    where: { id },
     data,
   }).catch(e => null)
 
@@ -61,9 +63,10 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const archived = await prisma.exerciseLibrary.update({
-    where: { id: params.id },
+    where: { id },
     data: { isActive: false, archivedAt: new Date() },
   }).catch(e => null)
 
@@ -78,11 +81,12 @@ export async function DELETE(_req, { params }) {
 export async function POST(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const action = new URL(req.url).searchParams.get('action')
   if (action === 'restore') {
     const restored = await prisma.exerciseLibrary.update({
-      where: { id: params.id },
+      where: { id },
       data: { isActive: true, archivedAt: null },
     }).catch(e => null)
     if (!restored) return NextResponse.json({ error: 'Exercice introuvable' }, { status: 404 })

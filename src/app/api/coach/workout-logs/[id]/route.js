@@ -9,9 +9,10 @@ import { requireCoach } from '@/lib/api-auth'
 export async function GET(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const log = await prisma.workoutLog.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       client: { select: { id: true, firstName: true, lastName: true } },
       workoutSetLogs: {
@@ -43,6 +44,7 @@ export async function GET(_req, { params }) {
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -51,7 +53,7 @@ export async function PATCH(req, { params }) {
   if (body.coachReviewNotes !== undefined) data.coachReviewNotes = String(body.coachReviewNotes || '')
 
   const updated = await prisma.workoutLog.update({
-    where: { id: params.id },
+    where: { id },
     data,
   }).catch(() => null)
 

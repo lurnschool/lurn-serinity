@@ -13,9 +13,10 @@ const VALID_STATUS = new Set(['PLANNED','IN_PROGRESS','COMPLETED','SKIPPED','CAN
 export async function GET(_req, { params }) {
   const auth = await requireAdherent()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const log = await prisma.workoutLog.findFirst({
-    where: { id: params.id, clientId: auth.client.id },
+    where: { id, clientId: auth.client.id },
     include: {
       workoutSetLogs: {
         orderBy: [{ sessionExerciseId: 'asc' }, { setNumber: 'asc' }],
@@ -58,12 +59,13 @@ export async function GET(_req, { params }) {
 export async function PATCH(req, { params }) {
   const auth = await requireAdherent()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
 
   const log = await prisma.workoutLog.findFirst({
-    where: { id: params.id, clientId: auth.client.id },
+    where: { id, clientId: auth.client.id },
     include: {
       programmeSession: {
         include: { programmeWeek: { select: { weekNumber: true, programmeId: true } } },

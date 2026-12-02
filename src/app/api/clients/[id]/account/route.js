@@ -16,6 +16,7 @@ import { generateTemporaryPassword } from '@/lib/password'
 export async function POST(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
     const body = await req.json().catch(() => ({}))
@@ -24,7 +25,7 @@ export async function POST(req, { params }) {
       return NextResponse.json({ error: 'Email requis' }, { status: 400 })
     }
 
-    const client = await prisma.client.findUnique({ where: { id: params.id } })
+    const client = await prisma.client.findUnique({ where: { id } })
     if (!client) return NextResponse.json({ error: 'Client introuvable' }, { status: 404 })
     if (client.adherentUserId) {
       return NextResponse.json({ error: 'Ce client a deja un compte' }, { status: 400 })
@@ -45,7 +46,7 @@ export async function POST(req, { params }) {
     })
 
     await prisma.client.update({
-      where: { id: params.id },
+      where: { id },
       data: { adherentUserId: user.id },
     })
 
@@ -65,13 +66,14 @@ export async function POST(req, { params }) {
 export async function DELETE(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
-    const client = await prisma.client.findUnique({ where: { id: params.id } })
+    const client = await prisma.client.findUnique({ where: { id } })
     if (!client?.adherentUserId) return NextResponse.json({ error: 'Pas de compte' }, { status: 404 })
 
     await prisma.user.delete({ where: { id: client.adherentUserId } })
-    await prisma.client.update({ where: { id: params.id }, data: { adherentUserId: null } })
+    await prisma.client.update({ where: { id }, data: { adherentUserId: null } })
 
     return NextResponse.json({ ok: true })
   } catch (e) {

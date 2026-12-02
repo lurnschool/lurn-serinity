@@ -9,13 +9,14 @@ import { requireAdherent } from '@/lib/api-auth'
 export async function PATCH(req, { params }) {
   const auth = await requireAdherent()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
 
   // Vérifie l'appartenance via le WorkoutLog parent
   const set = await prisma.workoutSetLog.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: { workoutLog: { select: { clientId: true } } },
   })
   if (!set || set.workoutLog.clientId !== auth.client.id) {
@@ -35,7 +36,7 @@ export async function PATCH(req, { params }) {
   if (body.completed  !== undefined) data.completed  = Boolean(body.completed)
   if (body.notes      !== undefined) data.notes      = String(body.notes || '')
 
-  const updated = await prisma.workoutSetLog.update({ where: { id: params.id }, data })
+  const updated = await prisma.workoutSetLog.update({ where: { id }, data })
   return NextResponse.json(updated)
 }
 
@@ -43,14 +44,15 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireAdherent()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const set = await prisma.workoutSetLog.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: { workoutLog: { select: { clientId: true } } },
   })
   if (!set || set.workoutLog.clientId !== auth.client.id) {
     return NextResponse.json({ error: 'Série introuvable' }, { status: 404 })
   }
-  await prisma.workoutSetLog.delete({ where: { id: params.id } })
+  await prisma.workoutSetLog.delete({ where: { id } })
   return NextResponse.json({ deleted: true })
 }

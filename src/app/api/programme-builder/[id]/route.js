@@ -14,9 +14,10 @@ const VALID_NIVEAUX   = new Set(['debutant','intermediaire','avance'])
 export async function GET(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   const programme = await prisma.programme.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       weeks: {
         orderBy: { weekNumber: 'asc' },
@@ -56,6 +57,7 @@ export async function GET(_req, { params }) {
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -84,7 +86,7 @@ export async function PATCH(req, { params }) {
   }
 
   const updated = await prisma.programme.update({
-    where: { id: params.id },
+    where: { id },
     data,
   }).catch(() => null)
 
@@ -101,14 +103,15 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
-  const count = await prisma.clientProgramme.count({ where: { programmeId: params.id } })
+  const count = await prisma.clientProgramme.count({ where: { programmeId: id } })
   if (count > 0) {
     return NextResponse.json({
       error: `Impossible de supprimer : ${count} adhérent(s) suit(vent) ce programme. Archivez-le plutôt côté assignations.`,
     }, { status: 409 })
   }
 
-  await prisma.programme.delete({ where: { id: params.id } }).catch(() => null)
+  await prisma.programme.delete({ where: { id } }).catch(() => null)
   return NextResponse.json({ deleted: true })
 }

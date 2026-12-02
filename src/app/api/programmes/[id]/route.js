@@ -5,10 +5,11 @@ import { requireCoach } from '@/lib/api-auth'
 export async function GET(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
     const programme = await prisma.programme.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { exercices: { include: { equipement: true }, orderBy: { ordre: 'asc' } } },
     })
     if (!programme) return NextResponse.json({ error: 'Non trouvé' }, { status: 404 })
@@ -21,11 +22,12 @@ export async function GET(req, { params }) {
 export async function PUT(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
     const data = await req.json()
     const programme = await prisma.programme.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         nom: data.nom,
         description: data.description,
@@ -44,9 +46,10 @@ export async function PUT(req, { params }) {
 export async function DELETE(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { id } = await params
 
   try {
-    await prisma.programme.delete({ where: { id: params.id } })
+    await prisma.programme.delete({ where: { id } })
     return NextResponse.json({ ok: true })
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 })

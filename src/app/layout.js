@@ -5,8 +5,8 @@ import SessionProvider from '@/components/SessionProvider'
 import AppShell from '@/components/AppShell'
 
 export const metadata = {
-  title: 'City Coaching — Votre salle de sport',
-  description: 'City Coaching — Programmes premium et suivi personnalisé pour votre salle de sport.',
+  title: 'City Coaching — Mon entraînement',
+  description: 'Choisis ton programme, fais tes séances et suis ta progression à City Coaching Archiac.',
   manifest: '/manifest.webmanifest',
   applicationName: 'City Coaching',
   appleWebApp: {
@@ -16,12 +16,12 @@ export const metadata = {
   },
   formatDetection: { telephone: false },
   icons: {
-    icon: '/logo-city-coaching.png',
-    apple: '/logo-city-coaching.png',
+    icon: '/app-icons/city-coaching-192.png',
+    apple: '/app-icons/city-coaching-180.png',
   },
   openGraph: {
     title: 'City Coaching',
-    description: 'Programmes premium et suivi personnalisé pour votre salle de sport.',
+    description: 'Choisis ton programme, fais tes séances et suis ta progression à City Coaching Archiac.',
     images: ['/logo-city-coaching.png'],
   },
 }

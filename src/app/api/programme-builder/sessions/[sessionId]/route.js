@@ -6,6 +6,7 @@ import { requireCoach } from '@/lib/api-auth'
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { sessionId } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -22,7 +23,7 @@ export async function PATCH(req, { params }) {
   if (body.notes !== undefined) data.notes = String(body.notes || '')
 
   const updated = await prisma.programmeSession.update({
-    where: { id: params.sessionId }, data,
+    where: { id: sessionId }, data,
   }).catch(() => null)
   if (!updated) return NextResponse.json({ error: 'Séance introuvable' }, { status: 404 })
   return NextResponse.json(updated)
@@ -32,8 +33,9 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { sessionId } = await params
 
-  await prisma.programmeSession.delete({ where: { id: params.sessionId } }).catch(() => null)
+  await prisma.programmeSession.delete({ where: { id: sessionId } }).catch(() => null)
   return NextResponse.json({ deleted: true })
 }
 
@@ -45,6 +47,7 @@ export async function DELETE(_req, { params }) {
 export async function POST(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { sessionId } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -54,7 +57,7 @@ export async function POST(req, { params }) {
   if (!lib) return NextResponse.json({ error: 'Exercice de la bibliothèque introuvable' }, { status: 404 })
 
   const last = await prisma.sessionExercise.findFirst({
-    where: { programmeSessionId: params.sessionId },
+    where: { programmeSessionId: sessionId },
     orderBy: { order: 'desc' },
     select: { order: true },
   })
@@ -62,7 +65,7 @@ export async function POST(req, { params }) {
 
   const created = await prisma.sessionExercise.create({
     data: {
-      programmeSessionId: params.sessionId,
+      programmeSessionId: sessionId,
       exerciseLibraryId:  body.exerciseLibraryId,
       order,
       sets:        Number(body.sets)        || 3,

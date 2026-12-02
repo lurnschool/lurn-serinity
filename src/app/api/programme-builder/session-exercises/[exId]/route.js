@@ -6,6 +6,7 @@ import { requireCoach } from '@/lib/api-auth'
 export async function PATCH(req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
+  const { exId } = await params
 
   let body
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
@@ -29,7 +30,7 @@ export async function PATCH(req, { params }) {
   if (body.order       !== undefined) data.order       = num(body.order, 1, 100) ?? 1
 
   const updated = await prisma.sessionExercise.update({
-    where: { id: params.exId }, data,
+    where: { id: exId }, data,
     include: { exerciseLibrary: { select: { id: true, name: true, slug: true, level: true, primaryMuscleGroup: true } } },
   }).catch(() => null)
   if (!updated) return NextResponse.json({ error: 'Exercice prescrit introuvable' }, { status: 404 })
@@ -40,6 +41,7 @@ export async function PATCH(req, { params }) {
 export async function DELETE(_req, { params }) {
   const auth = await requireCoach()
   if (auth.error) return auth.error
-  await prisma.sessionExercise.delete({ where: { id: params.exId } }).catch(() => null)
+  const { exId } = await params
+  await prisma.sessionExercise.delete({ where: { id: exId } }).catch(() => null)
   return NextResponse.json({ deleted: true })
 }
