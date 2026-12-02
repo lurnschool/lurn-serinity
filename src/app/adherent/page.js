@@ -159,7 +159,7 @@ export default function AdherentHomePage() {
         <Link href="/adherent/decouvrir" className="block group">
           <Card variant="interactive" padding="none" className="overflow-hidden">
             <div className="relative h-36 sm:h-44">
-              <MuscleHero objectif="prise_masse" muscleGroup="FULL_BODY" showOverlay={false} className="absolute inset-0" />
+              <MuscleHero objectif="prise_masse" muscleGroup="FULL_BODY" showOverlay={false} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="relative h-full p-4 sm:p-6 flex flex-col justify-end text-white">
                 <p className="text-xl font-bold leading-tight">Choisir un programme</p>
@@ -189,7 +189,7 @@ export default function AdherentHomePage() {
                   <Link key={p.id} href="/adherent/decouvrir" className="block">
                     <Card variant="interactive" padding="none" className="overflow-hidden">
                       <div className="relative h-28">
-                        <MuscleHero objectif={p.objectif} muscleGroup={muscle} showOverlay={false} className="absolute inset-0" />
+                        <MuscleHero objectif={p.objectif} muscleGroup={muscle} showOverlay={false} />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                         <div className="relative h-full p-3 flex flex-col justify-end text-white">
                           <div className="flex flex-wrap gap-1 mb-1">

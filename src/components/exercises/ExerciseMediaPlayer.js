@@ -165,6 +165,6 @@ export default function ExerciseMediaPlayer({
 function FallbackPremium({ muscleGroup }) {
   // Photo réelle Unsplash adaptée au groupe musculaire (licence commerciale).
   return (
-    <MuscleHero muscleGroup={muscleGroup} showOverlay={false} className="absolute inset-0" />
+    <MuscleHero muscleGroup={muscleGroup} showOverlay={false} />
   )
 }

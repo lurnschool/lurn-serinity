@@ -193,7 +193,7 @@ function ProgrammeCard({ p, onOpen, onAssign, assigning }) {
       className="overflow-hidden card-premium">
       {/* Hero photo réelle (Unsplash) avec overlay coloré dégradé */}
       <div className="relative h-48">
-        <MuscleHero objectif={p.objectif} muscleGroup={muscle} showOverlay={false} className="absolute inset-0" />
+        <MuscleHero objectif={p.objectif} muscleGroup={muscle} showOverlay={false} />
         {/* Overlay coloré gradient riche selon l'objectif */}
         <div className={`absolute inset-0 bg-gradient-to-br ${obj.gradient} mix-blend-multiply`} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -280,7 +280,7 @@ function ProgrammeDetailModal({ programme, loading, onClose, onAssign, assigning
       <div className="space-y-5">
         {/* Hero photo */}
         <div className="rounded-2xl overflow-hidden relative h-40">
-          <MuscleHero objectif={programme.objectif} muscleGroup={muscle} showOverlay={false} className="absolute inset-0" />
+          <MuscleHero objectif={programme.objectif} muscleGroup={muscle} showOverlay={false} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           <div className="relative h-full p-5 flex flex-col justify-end">
             <div className="flex flex-wrap gap-1.5 mb-2">

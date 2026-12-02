@@ -27,7 +27,7 @@ import { IconChevron, IconFlame } from '@/components/layouts/icons'
 import MuscleHero from '@/components/exercises/MuscleHero'
 
 function ObjectifHero({ objectif }) {
-  return <MuscleHero objectif={objectif} muscleGroup="FULL_BODY" showOverlay={false} className="absolute inset-0" />
+  return <MuscleHero objectif={objectif} muscleGroup="FULL_BODY" showOverlay={false} />
 }
 
 const OBJECTIFS = [

@@ -34,7 +34,6 @@ const FALLBACK_GRADIENTS = {
 export default function MuscleHero({
   muscleGroup = 'FULL_BODY',
   objectif = null,
-  className = '',
   showOverlay = true,
   overlayLabel = null,
 }) {
@@ -45,7 +44,7 @@ export default function MuscleHero({
   const fallbackGradient = FALLBACK_GRADIENTS[muscleGroup] || FALLBACK_GRADIENTS.FULL_BODY
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-surface-100 ${className}`}>
+    <div className="absolute inset-0 overflow-hidden bg-surface-100">
       {url && !errored ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
