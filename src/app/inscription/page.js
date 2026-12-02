@@ -1,5 +1,7 @@
 'use client'
 
+import BrandLogo from '@/components/BrandLogo'
+
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
@@ -86,7 +88,7 @@ export default function InscriptionPage() {
         {/* Logo officiel */}
         <div className="text-center mb-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-city-coaching.png" alt="City Coaching" className="h-24 w-auto mx-auto mb-3 select-none drop-shadow-[0_4px_24px_rgba(34,197,94,0.4)]" draggable={false} />
+          <BrandLogo className="mx-auto mb-3" />
           <p className="text-xs font-semibold uppercase tracking-widest text-brand-400">Votre salle de sport</p>
           <p className="text-sm text-surface-500 mt-2">Crée ton espace coach</p>
         </div>

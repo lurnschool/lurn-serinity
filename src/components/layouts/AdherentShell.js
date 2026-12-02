@@ -11,8 +11,8 @@ import { cn } from '../ui/utils'
 
 const TABS = [
   { name: 'Accueil',     href: '/adherent',             Icon: IconHome,  accent: 'text-brand-300',  bar: 'bg-brand-400',  match: (p) => p === '/adherent' },
-  { name: 'Séance',      href: '/adherent/seance',      Icon: IconFlame, accent: 'text-accent-300', bar: 'bg-accent-400', match: (p) => p.startsWith('/adherent/seance') },
-  { name: 'Progression', href: '/adherent/progression', Icon: IconChart, accent: 'text-plum-300',   bar: 'bg-plum-400',   match: (p) => p.startsWith('/adherent/progression') },
+  { name: 'Séance',      href: '/adherent/seance',      Icon: IconFlame, match: (p) => p.startsWith('/adherent/seance') },
+  { name: 'Progression', href: '/adherent/progression', Icon: IconChart,   match: (p) => p.startsWith('/adherent/progression') },
   { name: 'Profil',      href: '/adherent/profil',      Icon: IconUser,  accent: 'text-ocean-300',  bar: 'bg-ocean-400',  match: (p) => p.startsWith('/adherent/profil') },
 ]
 
@@ -52,13 +52,14 @@ function BottomNav({ pathname }) {
             <Link
               key={tab.href}
               href={tab.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 'flex flex-col items-center justify-center gap-1 tap-target relative transition-colors',
-                active ? tab.accent : 'text-surface-500 hover:text-surface-800',
+                active ? 'text-brand-300' : 'text-surface-500 hover:text-surface-800',
               )}
             >
               {active && (
-                <span className={cn('absolute top-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-b-full', tab.bar)} />
+                <span className="absolute top-0 left-1/2 h-1 w-10 -translate-x-1/2 rounded-b-full bg-brand-400" />
               )}
               <tab.Icon className="w-5 h-5" />
               <span className="text-[10px] font-semibold tracking-tight">{tab.name}</span>

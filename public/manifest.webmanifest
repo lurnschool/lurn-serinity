@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0b0d",
-  "theme_color": "#0b0b0d",
+  "background_color": "#151410",
+  "theme_color": "#151410",
   "lang": "fr",
   "dir": "ltr",
   "categories": [
@@ -17,13 +17,13 @@
   ],
   "icons": [
     {
-      "src": "/app-icons/city-coaching-192.png",
+      "src": "/brand/city-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/app-icons/city-coaching-512.png",
+      "src": "/brand/city-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -37,7 +37,7 @@
       "url": "/adherent",
       "icons": [
         {
-          "src": "/app-icons/city-coaching-192.png",
+          "src": "/brand/city-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -49,7 +49,7 @@
       "url": "/adherent/progression",
       "icons": [
         {
-          "src": "/app-icons/city-coaching-192.png",
+          "src": "/brand/city-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

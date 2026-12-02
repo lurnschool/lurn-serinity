@@ -5,162 +5,90 @@ import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import BrandLogo from '@/components/BrandLogo'
 
-const HERO_IMAGE = 'https://www.citycoaching17.com/images/ambiance.jpg'
-const MEMBER_URL = 'https://www.citycoaching17.com/mon-espace'
-const HELP_URL = 'https://www.citycoaching17.com/contact?source=info&location=app_entrainement'
-
-export default function LoginForm({ authAvailable }) {
+export default function LoginForm({ authAvailable, siteOrigin }) {
   const router = useRouter()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (!authAvailable) return
+  async function handleSubmit(event) {
+    event.preventDefault()
+    if (!authAvailable || loading) return
+    const fields = new FormData(event.currentTarget)
     setError('')
     setLoading(true)
-
-    const res = await signIn('credentials', {
-      email,
-      password,
-      redirect: false,
-    })
-
-    if (res?.error) {
-      setError('Email ou mot de passe incorrect')
+    try {
+      const result = await signIn('credentials', {
+        email: fields.get('email'),
+        password: fields.get('password'),
+        redirect: false,
+      })
+      if (result?.ok) {
+        router.push('/')
+      } else {
+        setError('Adresse e-mail ou mot de passe incorrect.')
+      }
+    } catch {
+      setError('La connexion a échoué. Réessaie dans un instant.')
+    } finally {
       setLoading(false)
-    } else {
-      router.push('/')
     }
   }
 
   return (
-    <div className="min-h-screen bg-surface-0 flex">
-      {/* === HERO IMAGE — desktop gauche, mobile fullscreen background === */}
-      <div
-        className="hidden lg:flex lg:w-3/5 xl:w-2/3 relative bg-cover bg-center"
-        style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-      >
-        {/* Overlay sombre + gradient brand */}
-        <div className="absolute inset-0 bg-gradient-to-br from-surface-0/80 via-surface-0/65 to-brand-900/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,197,94,0.18),transparent_60%)]" />
-
-        {/* Contenu hero */}
-        <div className="relative z-10 flex flex-col justify-between p-10 xl:p-14 w-full">
-          <BrandLogo size="2xl" variant="light" />
-
-          <div className="max-w-xl">
-            <p className="text-brand-300 ui-section-label mb-3">City Coaching · Archiac</p>
-            <p className="text-hero text-white leading-[1.05] tracking-tight">
-              Ton programme.<br />
-              <span className="text-brand-400">Tes progrès.</span>
-            </p>
-            <p className="mt-5 text-base text-surface-700 max-w-md leading-relaxed">
-              Choisis un programme, enregistre tes séries et retrouve ta progression entre deux séances.
-            </p>
-          </div>
-
-          <a href={MEMBER_URL} className="self-start text-sm font-medium text-white/80 underline underline-offset-4 hover:text-white">
-            Retour à l’espace adhérent
-          </a>
+    <div className="min-h-screen bg-surface-0">
+      <header className="border-b border-white/10">
+        <div className="mx-auto flex min-h-16 max-w-[1200px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 sm:px-8">
+          <a href={siteOrigin} aria-label="Accueil City Coaching"><BrandLogo /></a>
+          <nav className="flex items-center gap-5 text-sm font-medium text-surface-700" aria-label="City Coaching">
+            <a href={`${siteOrigin}/boutique`} className="hidden hover:text-white sm:inline">Boutique</a>
+            <a href={`${siteOrigin}/mon-espace`} className="hover:text-white">Espace adhérent</a>
+          </nav>
         </div>
-      </div>
+      </header>
 
-      {/* === FORM ZONE === */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12 relative">
-        {/* Background mobile (caché desktop) */}
-        <div
-          className="lg:hidden absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-        />
-        <div className="lg:hidden absolute inset-0 bg-surface-0/85 backdrop-blur-sm" />
-
-        <div className="relative z-10 w-full max-w-md">
-          {/* Logo mobile-only */}
-          <div className="lg:hidden text-center mb-8">
-            <BrandLogo size="3xl" variant="light" className="mx-auto mb-2" />
-            <p className="text-xs font-medium uppercase tracking-widest text-brand-400">Ton app d’entraînement</p>
-          </div>
-
-          <div className="mb-6 lg:mb-8">
-            <h1 className="text-display text-surface-950 leading-tight">Mon entraînement</h1>
-            <p className="text-sm text-surface-700 mt-2">Connecte-toi avec les identifiants transmis par l’équipe.</p>
-          </div>
+      <div className="mx-auto grid max-w-[1200px] items-stretch gap-6 px-5 py-12 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-8 lg:py-20">
+        <section className="self-center py-2 lg:pr-8" aria-labelledby="login-title">
+          <p className="city-kicker">Espace adhérent · Archiac</p>
+          <h1 id="login-title" className="mt-4 text-5xl font-black leading-[.95] tracking-[-.068em] text-surface-950 sm:text-6xl">
+            Mon <span className="text-brand-400">entraînement.</span>
+          </h1>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-surface-700">Retrouve ton programme, ta prochaine séance et l’historique de tes charges.</p>
 
           {!authAvailable && (
-            <p role="status" className="mb-4 rounded-xl border border-brand-500/25 bg-brand-500/10 p-3 text-sm leading-relaxed text-white">
-              Aperçu de l’écran de connexion. Pour utiliser ton compte, ouvre{' '}
-              <a href="https://city-coaching.vercel.app/adherent" className="font-semibold text-brand-300 underline underline-offset-4">
-                l’application City Coaching.
-              </a>
+            <p role="status" className="mt-6 rounded-xl border border-brand-400/25 bg-brand-400/10 p-3 text-sm text-brand-300">
+              Aperçu de la nouvelle app. Pour utiliser ton compte, <a href="https://city-coaching.vercel.app/adherent" className="font-semibold underline underline-offset-4">ouvre l’app en ligne</a>.
             </p>
           )}
 
-          {/* Form */}
-          <div className="bg-surface-100/80 backdrop-blur-md border border-surface-200 rounded-2xl p-6 lg:p-7 shadow-card">
-            <form onSubmit={handleSubmit}>
-              <fieldset disabled={!authAvailable} className="min-w-0 space-y-4">
-                {error && (
-                  <div role="alert" className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm flex items-start gap-2">
-                    <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m0 3.75h.007v.008H12v-.008Zm0-13.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" />
-                    </svg>
-                    {error}
-                  </div>
-                )}
-
-                <div>
-                  <label htmlFor="login-email" className="block text-xs font-medium text-surface-700 mb-1.5">Adresse e-mail</label>
-                  <input
-                    className="input-field"
-                    id="login-email"
-                    type="email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder="toi@exemple.fr"
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="login-password" className="block text-xs font-medium text-surface-700 mb-1.5">Mot de passe</label>
-                  <input
-                    className="input-field"
-                    id="login-password"
-                    type="password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    autoComplete="current-password"
-                    required
-                  />
-                </div>
-
-                <button type="submit" disabled={loading} className="btn-primary w-full justify-center h-11 mt-2 text-base">
-                  {loading ? (
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-                      Connexion…
-                    </span>
-                  ) : 'Se connecter'}
-                </button>
-              </fieldset>
-            </form>
-          </div>
-
-          <p className="mt-6 text-center text-sm text-surface-700">
+          <form onSubmit={handleSubmit} className="mt-6">
+            {error && <p role="alert" className="mb-3 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
+            <fieldset disabled={!authAvailable || loading} className="min-w-0 space-y-4">
+              <div>
+                <label htmlFor="login-email" className="mb-1.5 block text-sm font-semibold text-surface-800">Adresse e-mail</label>
+                <input className="input-field" id="login-email" name="email" type="email" placeholder="toi@exemple.fr" autoComplete="email" required />
+              </div>
+              <div>
+                <label htmlFor="login-password" className="mb-1.5 block text-sm font-semibold text-surface-800">Mot de passe</label>
+                <input className="input-field" id="login-password" name="password" type="password" autoComplete="current-password" required />
+              </div>
+              <button type="submit" className="btn-primary h-12 w-full justify-center !rounded-full !font-bold">
+                {loading ? 'Connexion…' : 'Se connecter'}
+              </button>
+            </fieldset>
+          </form>
+          <p className="mt-5 text-sm leading-relaxed text-surface-700">
             Premier accès ou mot de passe oublié ?{' '}
-            <a href={HELP_URL} className="font-semibold text-brand-300 underline underline-offset-4 hover:text-brand-200">
-              Contacte l’équipe
-            </a>
+            <a href={`${siteOrigin}/contact?source=info&location=app_entrainement`} className="font-semibold text-brand-300 underline underline-offset-4">Contacte l’équipe</a>
           </p>
-          <a href={MEMBER_URL} className="mt-4 block text-center text-sm text-surface-700 underline underline-offset-4 lg:hidden">
-            Retour à l’espace adhérent
-          </a>
-        </div>
+        </section>
+
+        <aside className="city-login-photo relative hidden min-h-[34rem] flex-col justify-end overflow-hidden rounded-3xl p-8 lg:flex xl:p-11" aria-label="Le plateau de City Coaching à Archiac">
+          <div className="absolute inset-0 bg-gradient-to-t from-surface-0 via-surface-0/25 to-transparent" aria-hidden="true" />
+          <div className="relative">
+            <p className="city-kicker">City Coaching · La salle</p>
+            <p className="mt-3 text-5xl font-black leading-[.94] tracking-[-.064em] text-white">Ta salle.<br /><span className="text-brand-400">Ton rythme.</span></p>
+          </div>
+        </aside>
       </div>
     </div>
   )

@@ -8,18 +8,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Brand sport — lime/citron vif (plus énergique que vert plat).
         brand: {
-          50:  '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
+          50: '#fff9db',
+          100: '#fff2ab',
+          200: '#ffec87',
+          300: '#ffe575',
+          400: '#ffda36',
+          500: '#f5c71e',
+          600: '#e2af16',
+          700: '#b78a12',
+          800: '#7f6011',
+          900: '#48370e',
         },
         // Accent secondaire — orange chaud (feu, énergie, performance)
         accent: {
@@ -53,21 +52,21 @@ module.exports = {
         },
         // Surfaces sombres — graduées avec un peu plus de chaleur.
         surface: {
-          0:   '#0a0a0e',
-          50:  '#10101a',
-          100: '#171724',
-          200: '#1f1f30',
-          300: '#2a2a3e',
-          400: '#3a3a52',
-          500: '#5a5a78',
-          600: '#828aa8',
-          700: '#a8b0c8',
-          800: '#cdd0e0',
-          900: '#e8eaf2',
-          950: '#f5f6fa',
+          0: '#151410',
+          50: '#1a1812',
+          100: '#201e18',
+          200: '#322e24',
+          300: '#453e30',
+          400: '#635947',
+          500: '#847965',
+          600: '#a39884',
+          700: '#bdb8aa',
+          800: '#ded8c8',
+          900: '#f2ebd9',
+          950: '#fffdf6',
         },
         // Sémantique — couleurs métier constantes.
-        success: { DEFAULT: '#22c55e', soft: 'rgba(34, 197, 94, 0.12)', border: 'rgba(34, 197, 94, 0.28)' },
+        success: { DEFAULT: '#22c55e', soft: 'rgba(255, 218, 54, 0.12)', border: 'rgba(255, 218, 54, 0.28)' },
         warning: { DEFAULT: '#f59e0b', soft: 'rgba(245, 158, 11, 0.12)', border: 'rgba(245, 158, 11, 0.28)' },
         danger:  { DEFAULT: '#ef4444', soft: 'rgba(239, 68, 68, 0.12)',  border: 'rgba(239, 68, 68, 0.28)' },
         info:    { DEFAULT: '#3b82f6', soft: 'rgba(59, 130, 246, 0.12)', border: 'rgba(59, 130, 246, 0.28)' },
@@ -93,7 +92,7 @@ module.exports = {
         'glass-card':    'linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-geist-sans)', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
@@ -125,15 +124,15 @@ module.exports = {
       },
       boxShadow: {
         'card':         '0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05)',
-        'card-hover':   '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(34, 197, 94, 0.20)',
+        'card-hover':   '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 218, 54, 0.20)',
         'modal':        '0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06)',
-        'glow-brand':   '0 0 32px rgba(34, 197, 94, 0.45), 0 0 12px rgba(34, 197, 94, 0.3)',
+        'glow-brand':   '0 0 32px rgba(255, 218, 54, 0.45), 0 0 12px rgba(255, 218, 54, 0.3)',
         'glow-orange':  '0 0 32px rgba(249, 115, 22, 0.45), 0 0 12px rgba(249, 115, 22, 0.3)',
         'glow-violet':  '0 0 32px rgba(168, 85, 247, 0.45), 0 0 12px rgba(168, 85, 247, 0.3)',
         'glow-ocean':   '0 0 32px rgba(6, 182, 212, 0.45), 0 0 12px rgba(6, 182, 212, 0.3)',
         'glow-rose':    '0 0 32px rgba(244, 63, 94, 0.45), 0 0 12px rgba(244, 63, 94, 0.3)',
         'inset-soft':   'inset 0 1px 0 rgba(255, 255, 255, 0.05)',
-        'inset-glow':   'inset 0 0 24px rgba(34, 197, 94, 0.15)',
+        'inset-glow':   'inset 0 0 24px rgba(255, 218, 54, 0.15)',
       },
       animation: {
         'fade-in':    'fadeIn 0.3s ease-out forwards',
