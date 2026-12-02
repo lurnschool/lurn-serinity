@@ -1,8 +1,10 @@
 import './globals.css'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { authOptions, trainingAuthConfigured } from '@/lib/auth'
 import SessionProvider from '@/components/SessionProvider'
 import AppShell from '@/components/AppShell'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'City Coaching — Mon entraînement',
@@ -35,7 +37,7 @@ export const viewport = {
 }
 
 export default async function RootLayout({ children }) {
-  const session = await getServerSession(authOptions)
+  const session = trainingAuthConfigured() ? await getServerSession(authOptions) : null
 
   return (
     <html lang="fr">

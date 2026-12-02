@@ -2,6 +2,10 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import prisma from './prisma'
 import bcrypt from 'bcryptjs'
 
+export function trainingAuthConfigured() {
+  return Boolean(process.env.NEXTAUTH_SECRET && process.env.DATABASE_URL)
+}
+
 /**
  * NextAuth config — PR 2B credentials sérieux.
  *
