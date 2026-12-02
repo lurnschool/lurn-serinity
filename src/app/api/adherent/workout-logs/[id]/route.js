@@ -88,53 +88,72 @@ export async function PATCH(req, { params }) {
   }
   if (body.clientNotes !== undefined) data.clientNotes = String(body.clientNotes || '')
 
-  const updated = await prisma.workoutLog.update({
-    where: { id: log.id }, data,
-  })
+  const updated = await prisma.$transaction(async (tx) => {
+    if (data.status !== 'COMPLETED' || log.status === 'COMPLETED') {
+      return tx.workoutLog.update({ where: { id: log.id }, data })
+    }
 
-  // Avance la position de l'adhérent si la séance vient d'être complétée
-  if (data.status === 'COMPLETED' && log.clientProgrammeId && log.programmeSession) {
-    const cp = await prisma.clientProgramme.findUnique({
-      where: { id: log.clientProgrammeId },
-      include: {
-        programme: {
-          include: {
-            weeks: {
-              orderBy: { weekNumber: 'asc' },
-              include: { sessions: { orderBy: { sessionNumber: 'asc' }, select: { id: true, sessionNumber: true } } },
+    const completed = await tx.workoutLog.updateMany({
+      where: { id: log.id, status: { not: 'COMPLETED' } },
+      data,
+    })
+    const session = log.programmeSession
+    if (completed.count && session) {
+      const assignment = await tx.clientProgramme.findFirst({
+        where: {
+          clientId: auth.client.id,
+          programmeId: session.programmeWeek.programmeId,
+          status: 'ACTIF',
+          ...(log.clientProgrammeId ? { id: log.clientProgrammeId } : {}),
+        },
+        include: {
+          programme: {
+            include: {
+              weeks: {
+                orderBy: { weekNumber: 'asc' },
+                include: { sessions: { orderBy: { sessionNumber: 'asc' } } },
+              },
             },
           },
         },
-      },
-    })
-    if (cp) {
-      const week = cp.programme.weeks.find(w => w.weekNumber === cp.currentWeek)
-      const sessionIdx = week?.sessions.findIndex(s => s.sessionNumber === cp.currentSession) ?? -1
-      let nextWeek = cp.currentWeek
-      let nextSession = cp.currentSession
-      if (week && sessionIdx >= 0 && sessionIdx + 1 < week.sessions.length) {
-        nextSession = week.sessions[sessionIdx + 1].sessionNumber
-      } else {
-        const nextWeekObj = cp.programme.weeks.find(w => w.weekNumber === cp.currentWeek + 1)
-        if (nextWeekObj) {
-          nextWeek = nextWeekObj.weekNumber
-          nextSession = nextWeekObj.sessions[0]?.sessionNumber || 1
-        } else {
-          // Fin du programme
-          await prisma.clientProgramme.update({
-            where: { id: cp.id },
-            data: { status: 'TERMINE', endDate: new Date() },
+      })
+
+      if (assignment) {
+        if (!log.clientProgrammeId) {
+          await tx.workoutLog.update({
+            where: { id: log.id },
+            data: { clientProgrammeId: assignment.id },
+          })
+        }
+
+        const weeks = assignment.programme.weeks
+        const weekIndex = weeks.findIndex((week) => week.weekNumber === assignment.currentWeek)
+        const week = weeks[weekIndex]
+        const sessionIndex = week?.sessions.findIndex((item) => item.sessionNumber === assignment.currentSession) ?? -1
+
+        if (week?.sessions[sessionIndex]?.id === session.id) {
+          const nextWeek = weeks.slice(weekIndex + 1).find((item) => item.sessions.length)
+          const nextSession = week.sessions[sessionIndex + 1] ?? nextWeek?.sessions[0]
+          await tx.clientProgramme.updateMany({
+            where: {
+              id: assignment.id,
+              status: 'ACTIF',
+              currentWeek: assignment.currentWeek,
+              currentSession: assignment.currentSession,
+            },
+            data: nextSession
+              ? {
+                  currentWeek: nextSession.programmeWeekId === week.id ? week.weekNumber : nextWeek.weekNumber,
+                  currentSession: nextSession.sessionNumber,
+                }
+              : { status: 'TERMINE', endDate: new Date() },
           })
         }
       }
-      if (nextWeek !== cp.currentWeek || nextSession !== cp.currentSession) {
-        await prisma.clientProgramme.update({
-          where: { id: cp.id },
-          data: { currentWeek: nextWeek, currentSession: nextSession },
-        })
-      }
     }
-  }
+
+    return tx.workoutLog.findUnique({ where: { id: log.id } })
+  })
 
   return NextResponse.json(updated)
 }

@@ -41,7 +41,8 @@ export async function GET(req) {
  * Démarre une nouvelle séance. Si une séance IN_PROGRESS existe pour la
  * même prescrit-séance, on la retourne au lieu d'en créer une nouvelle.
  *
- * Body : { programmeSessionId, clientProgrammeId? }
+ * Body : { programmeSessionId? }
+ * La séance est rattachée au programme actif de l’adhérent lorsqu’il correspond.
  */
 export async function POST(req) {
   const auth = await requireAdherent()
@@ -51,20 +52,43 @@ export async function POST(req) {
   try { body = await req.json() } catch { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
 
   const programmeSessionId = body.programmeSessionId || null
-  const clientProgrammeId  = body.clientProgrammeId  || null
 
   // Vérifie qu'aucune séance IN_PROGRESS n'existe déjà pour cet adhérent.
   const existing = await prisma.workoutLog.findFirst({
     where: { clientId: auth.client.id, status: 'IN_PROGRESS' },
     orderBy: { startedAt: 'desc' },
   })
-  if (existing) return NextResponse.json(existing)
+  if (existing?.clientProgrammeId || (existing && !existing.programmeSessionId)) {
+    return NextResponse.json(existing)
+  }
+
+  const sessionId = existing?.programmeSessionId ?? programmeSessionId
+  const assignment = sessionId
+    ? await prisma.clientProgramme.findFirst({
+        where: {
+          clientId: auth.client.id,
+          status: 'ACTIF',
+          programme: { weeks: { some: { sessions: { some: { id: sessionId } } } } },
+        },
+        select: { id: true },
+      })
+    : null
+
+  if (existing) {
+    const resumed = assignment
+      ? await prisma.workoutLog.update({
+          where: { id: existing.id },
+          data: { clientProgrammeId: assignment.id },
+        })
+      : existing
+    return NextResponse.json(resumed)
+  }
 
   const created = await prisma.workoutLog.create({
     data: {
       clientId: auth.client.id,
       programmeSessionId,
-      clientProgrammeId,
+      clientProgrammeId: assignment?.id ?? null,
       status: 'IN_PROGRESS',
       startedAt: new Date(),
     },
