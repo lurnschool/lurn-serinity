@@ -50,7 +50,7 @@ export default function LoginForm({ authAvailable, siteOrigin }) {
         <section className="self-center py-2 lg:pr-8" aria-labelledby="login-title">
           <p className="city-kicker">Espace adhérent · Archiac</p>
           <h1 id="login-title" className="mt-4 text-5xl font-black leading-[.95] tracking-[-.068em] text-surface-950 sm:text-6xl">
-            Mon <span className="text-brand-400">entraînement.</span>
+            Mon <span className="city-gradient-text">entraînement.</span>
           </h1>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-surface-700">Retrouve ton programme, ta prochaine séance et l’historique de tes charges.</p>
 
@@ -86,7 +86,7 @@ export default function LoginForm({ authAvailable, siteOrigin }) {
           <div className="absolute inset-0 bg-gradient-to-t from-surface-0 via-surface-0/25 to-transparent" aria-hidden="true" />
           <div className="relative">
             <p className="city-kicker">City Coaching · La salle</p>
-            <p className="mt-3 text-5xl font-black leading-[.94] tracking-[-.064em] text-white">Ta salle.<br /><span className="text-brand-400">Ton rythme.</span></p>
+            <p className="mt-3 text-5xl font-black leading-[.94] tracking-[-.064em] text-white">Ta salle.<br /><span className="city-gradient-text">Ton rythme.</span></p>
           </div>
         </aside>
       </div>

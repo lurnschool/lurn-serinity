@@ -6,9 +6,9 @@ import { cn } from './utils'
 
 const VARIANTS = {
   primary:
-    'text-[#17130a] bg-gradient-to-br from-brand-400 to-brand-600 ' +
-    'shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_4px_12px_rgba(255,218,54,0.18)] ' +
-    'hover:from-brand-300 hover:to-brand-500 hover:shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_6px_18px_rgba(255,218,54,0.32)]',
+    'text-[#062617] bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500 ' +
+    'shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_4px_12px_rgba(34,197,94,0.18)] ' +
+    'hover:from-brand-200 hover:to-brand-400 hover:shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_6px_18px_rgba(34,197,94,0.32)]',
   secondary:
     'text-surface-900 bg-surface-200 border border-surface-300 ' +
     'hover:bg-surface-300 hover:border-surface-400',

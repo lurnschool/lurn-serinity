@@ -8,18 +8,19 @@
    ========================================================================== */
 
 :root {
-  --bg:           #151410;
-  --surface-1:    #1a1812;
-  --surface-2:    #201e18;
-  --surface-3:    #29251c;
-  --border:       #322e24;
+  --brand-gradient: linear-gradient(135deg, #86efac 0%, #4ade80 46%, #22c55e 100%);
+  --bg:           #0d1410;
+  --surface-1:    #111b15;
+  --surface-2:    #18231c;
+  --surface-3:    #1f2e25;
+  --border:       #23382b;
   --border-soft:  rgba(255, 255, 255, 0.06);
-  --text:         #f2ebd9;
-  --text-soft:    #bdb8aa;
-  --text-muted:   #a39884;
-  --brand:        #ffda36;
-  --brand-soft:   rgba(255, 218, 54, 0.12);
-  --brand-border: rgba(255, 218, 54, 0.25);
+  --text:         #e6f2ea;
+  --text-soft:    #b0c3b7;
+  --text-muted:   #86a391;
+  --brand:        #22c55e;
+  --brand-soft:   rgba(34, 197, 94, 0.12);
+  --brand-border: rgba(34, 197, 94, 0.25);
 }
 
 * { box-sizing: border-box; padding: 0; margin: 0; }
@@ -39,7 +40,7 @@ body { overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 
 ::selection {
-  background-color: rgba(255, 218, 54, 0.3);
+  background-color: rgba(34, 197, 94, 0.3);
   color: #f5f5f8;
 }
 
@@ -51,7 +52,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Focus accessible ---------------------------------------------------------*/
 *:focus-visible {
-  outline: 2px solid rgba(255, 218, 54, 0.5);
+  outline: 2px solid rgba(34, 197, 94, 0.5);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -83,7 +84,7 @@ input, select, textarea {
   }
   .ui-card-interactive:hover {
     @apply border-surface-300;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,218,54,0.18);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.18);
     transform: translateY(-1px);
   }
 
@@ -95,13 +96,13 @@ input, select, textarea {
   }
   .ui-btn-primary {
     @apply ui-btn;
-    color: #17130a;
-    background: #ffda36;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 4px 12px rgba(255,218,54,0.18);
+    color: #062617;
+    background: var(--brand-gradient);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 4px 12px rgba(34,197,94,0.18);
   }
   .ui-btn-primary:hover {
-    background: #ffe575;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 6px 18px rgba(255,218,54,0.32);
+    background: linear-gradient(135deg, #bbf7d0, #4ade80);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 6px 18px rgba(34,197,94,0.32);
   }
   .ui-btn-primary:active { transform: scale(0.98); }
 
@@ -132,7 +133,7 @@ input, select, textarea {
   }
   .ui-input:focus {
     @apply border-brand-500 outline-none;
-    box-shadow: 0 0 0 3px rgba(255, 218, 54, 0.15);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
   }
   .ui-input:disabled {
     @apply opacity-50 cursor-not-allowed;
@@ -176,7 +177,7 @@ input, select, textarea {
   .ui-chip:hover { @apply text-surface-900 border-surface-400; }
   .ui-chip-active {
     @apply ui-chip text-brand-300 bg-brand-500/10;
-    border-color: rgba(255,218,54,0.35);
+    border-color: rgba(34,197,94,0.35);
   }
 
   /* Divider ---------------------------------------------------------------*/
@@ -258,7 +259,7 @@ input, select, textarea {
   .aurora-flame::after  { background: radial-gradient(circle, #ef4444 0%, transparent 60%); }
   .aurora-ocean::before { background: radial-gradient(circle, #06b6d4 0%, transparent 60%); }
   .aurora-ocean::after  { background: radial-gradient(circle, #6366f1 0%, transparent 60%); }
-  .aurora-mint::before  { background: radial-gradient(circle, #ffda36 0%, transparent 60%); }
+  .aurora-mint::before  { background: radial-gradient(circle, #22c55e 0%, transparent 60%); }
   .aurora-mint::after   { background: radial-gradient(circle, #06b6d4 0%, transparent 60%); }
   .aurora-purple::before { background: radial-gradient(circle, #a855f7 0%, transparent 60%); }
   .aurora-purple::after  { background: radial-gradient(circle, #ec4899 0%, transparent 60%); }
@@ -270,13 +271,13 @@ input, select, textarea {
   .stat-violet { @apply text-plum-400;   text-shadow: 0 0 24px rgba(168,85,247,0.5); }
   .stat-ocean  { @apply text-ocean-400;  text-shadow: 0 0 24px rgba(6,182,212,0.5); }
   .stat-rose   { @apply text-rose-400;   text-shadow: 0 0 24px rgba(244,63,94,0.5); }
-  .stat-mint   { @apply text-brand-300;  text-shadow: 0 0 24px rgba(255,218,54,0.5); }
+  .stat-mint   { @apply text-brand-300;  text-shadow: 0 0 24px rgba(34,197,94,0.5); }
 
   /* Card "premium" — gradient mesh subtil + bord glow */
   .card-premium {
     @apply rounded-2xl border;
     background:
-      radial-gradient(ellipse at top left, rgba(255,218,54,0.05), transparent 50%),
+      radial-gradient(ellipse at top left, rgba(34,197,94,0.05), transparent 50%),
       radial-gradient(ellipse at bottom right, rgba(168,85,247,0.05), transparent 50%),
       linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
     border-color: rgba(255,255,255,0.07);
@@ -323,7 +324,17 @@ input, select, textarea {
 
 .city-brand { display: inline-flex; align-items: center; gap: .55rem; flex: none; width: max-content; }
 .city-brand-mark { width: 2.15rem; height: 2.15rem; object-fit: contain; flex: none; }
-.city-brand-type { color: #fffdf6; font-size: 1.05rem; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; }
-.city-brand-type > span { color: #ffda36; margin-left: .27em; }
-.city-kicker { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: #ffda36; }
-.city-login-photo { background: #28251d url("https://www.citycoaching17.com/images/ambiance.jpg") center / cover no-repeat; }
+.city-brand-type { color: #f5fbf6; font-size: 1.05rem; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; }
+.city-brand-type > span { color: #86efac; margin-left: .27em; }
+.city-kicker { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: #22c55e; }
+.city-login-photo { background: #1d2b23 url("https://www.citycoaching17.com/images/ambiance.jpg") center / cover no-repeat; }
+
+.city-gradient-text {
+  background-image: linear-gradient(105deg, #bbf7d0 0%, #4ade80 65%, #22c55e 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .city-gradient-text { background: none; color: CanvasText; }
+}
